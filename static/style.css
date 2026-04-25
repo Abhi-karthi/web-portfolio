@@ -10,6 +10,7 @@ body {
   background-color: #f5f5f7; /* Light gray background */
   color: #1d1d1f;
   line-height: 1.5;
+  padding-top: 100px;
 }
 
 /* 2. Floating Nav Box */
@@ -25,11 +26,11 @@ body {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(209, 213, 219, 0.3);
-  border-radius: 16px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   z-index: 9999;
   display: flex;
   align-items: center;
+  border-radius: 20px;
 }
 
 /* 3. The Container */
@@ -42,14 +43,15 @@ body {
 .nav-list {
   list-style: none;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 8px;
   align-items: center;
   margin: 0;
   padding: 0;
 }
 
 /* 5. The Links */
-.nav-list a {
+.nav-list .nav-button {
   text-decoration: none;
   color: #4b5563; /* Medium gray */
   font-size: 14px;
@@ -74,6 +76,7 @@ section {
 .flex-container {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
   align-items: center;
 }
 
@@ -81,4 +84,38 @@ section {
   font-weight: bold;
   margin: 0;
   font-size: 16px;
+}
+
+h1 {
+
+}
+
+/* Styling for buttons to look like links */
+.nav-link-btn {
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.nav-link-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #111827;
+}
+
+.nav-link-btn:focus {
+  outline: none;
+}
+
+/* Highlight the active navigation button */
+.nav-link-btn.active {
+  color: #111827;
+  background-color: rgba(0, 0, 0, 0.08);
+  font-weight: 600;
 }
