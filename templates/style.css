@@ -1,0 +1,55 @@
+#title {
+    color: blue;
+}
+
+/* 1. Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 2. The Nav Bar Background */
+.global-nav {
+  background-color: #ffffff; /* White background like the screenshot */
+  height: 44px; /* Apple's standard nav bar height */
+  width: 100%;
+  border-bottom: 1px solid #e5e5e5; /* Subtle line at the bottom */
+
+  /* Make it stick to the top when scrolling */
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+}
+
+/* 3. The Container (Keeps it from stretching too wide on massive screens) */
+.nav-container {
+  max-width: 1000px; /* Adjust based on preference */
+  margin: 0 auto;    /* Centers the container on the page */
+  height: 100%;
+  padding: 0 15px;
+}
+
+/* 4. The List (Flexbox magic happens here) */
+.nav-list {
+  list-style: none; /* Removes the bullet points */
+  display: flex;
+  justify-content: space-between; /* Spaces items out evenly across the bar */
+  align-items: center; /* Centers items vertically */
+  height: 100%;
+}
+
+/* 5. The Links */
+.nav-list a {
+  text-decoration: none;
+  color: #1d1d1f; /* Apple's dark gray text color */
+  font-size: 12px; /* Very small text */
+  letter-spacing: -0.01em;
+  transition: opacity 0.3s ease;
+}
+
+
