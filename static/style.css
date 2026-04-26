@@ -7,13 +7,13 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: #f5f5f7; /* Light gray background */
-  color: #1d1d1f;
+  background-color: #0B132B; /* Primary Background: Deep Midnight Blue */
+  color: #A1B5D8; /* Body Text: Soft Ice Blue */
   line-height: 1.5;
   padding-top: 100px;
 }
 
-/* 2. Floating Nav Box */
+/* 2. Floating Nav Box - Frosted Glass Look */
 .global-nav {
   position: fixed;
   top: 20px;
@@ -22,15 +22,15 @@ body {
   width: 90%;
   max-width: 1000px;
   height: 56px;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(209, 213, 219, 0.3);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  background-color: rgba(11, 19, 43, 0.85); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(161, 181, 216, 0.1); 
+  border-radius: 20px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
   z-index: 9999;
   display: flex;
   align-items: center;
-  border-radius: 20px;
 }
 
 /* 3. The Container */
@@ -39,7 +39,21 @@ body {
   padding: 0 24px;
 }
 
-/* 4. The List */
+/* 4. The Flex Container for Name & Nav */
+.flex-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bolded {
+  font-weight: 700;
+  margin: 0;
+  font-size: 18px;
+  color: #FFFFFF; /* Headings/Title: Pure White */
+}
+
+/* 5. The List */
 .nav-list {
   list-style: none;
   display: flex;
@@ -50,72 +64,102 @@ body {
   padding: 0;
 }
 
-/* 5. The Links */
-.nav-list .nav-button {
-  text-decoration: none;
-  color: #4b5563; /* Medium gray */
-  font-size: 14px;
-  font-weight: 500;
-  padding: 8px 12px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
-
-.nav-list a:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-  color: #111827; /* Darker gray/black */
-}
-
-/* Section styling for better visibility */
-section {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-.flex-container {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: center;
-}
-
-.bolded {
-  font-weight: bold;
-  margin: 0;
-  font-size: 16px;
-}
-
-h1 {
-
-}
-
-/* Styling for buttons to look like links */
+/* Styling for buttons to look like clean links */
 .nav-link-btn {
   background: none;
   border: none;
-  padding: 8px 12px;
+  padding: 8px 14px;
   cursor: pointer;
-  color: #4b5563;
+  color: #008cff; /* Links/Nav: Electric Cyan */
   font-size: 14px;
   font-weight: 500;
-  border-radius: 8px;
+  border-radius: 10px;
   transition: all 0.2s ease;
   font-family: inherit;
 }
 
 .nav-link-btn:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-  color: #111827;
+  background-color: rgba(255, 255, 255, 0.1); 
+  color: #E2E8F0; /* Light Gray on hover as requested */
+}
+
+.nav-link-btn.active {
+  background-color: rgba(0, 229, 255, 0.1);
+  color: #00E5FF;
+  font-weight: 600;
 }
 
 .nav-link-btn:focus {
   outline: none;
 }
 
-/* Highlight the active navigation button */
-.nav-link-btn.active {
-  color: #111827;
-  background-color: rgba(0, 0, 0, 0.08);
-  font-weight: 600;
+/* Content Area Wrapper */
+section {
+    max-width: 1200px;
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* Card Styling - Used for the "Overview" part */
+.card {
+    background-color: #1C2541 !important; 
+    padding: 50px;
+    border-radius: 16px;
+    border: 1px solid rgba(161, 181, 216, 0.1) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    width: 85%;
+}
+
+.card-center {
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.card-left {
+    margin-right: auto;
+}
+
+.card-right {
+    margin-left: auto;
+}
+
+.smaller {
+    width: 60%;
+}
+
+h1, h2, h3 {
+    color: #FFFFFF; /* Headings & Titles: Pure White */
+    font-weight: 700;
+}
+
+p {
+    color: #79b2ff; /* Body Text: Soft Ice Blue */
+    line-height: 1.6;
+}
+
+.small-paragraph {
+    max-width: 70ch;
+    margin: 0 auto;
+}
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    gap: 7%;
+    align-items: center;
+}
+
+#headshot {
+    width: 50%;
+    height: auto;
+    border-radius: 20px;
+}
+
+a:hover {
+    color: #E2E8F0;
+}
+
+.big-margin {
+    margin-bottom: 7%;
 }
