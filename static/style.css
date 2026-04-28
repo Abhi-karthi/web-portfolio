@@ -22,10 +22,10 @@ body {
   width: 90%;
   max-width: 1000px;
   height: 56px;
-  background-color: rgba(11, 19, 43, 0.85); 
+  background-color: rgba(11, 19, 43, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(161, 181, 216, 0.1); 
+  border: 1px solid rgba(161, 181, 216, 0.1);
   border-radius: 20px;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
   z-index: 9999;
@@ -79,7 +79,7 @@ body {
 }
 
 .nav-link-btn:hover {
-  background-color: rgba(255, 255, 255, 0.1); 
+  background-color: rgba(255, 255, 255, 0.1);
   color: #E2E8F0; /* Light Gray on hover as requested */
 }
 
@@ -103,7 +103,7 @@ section {
 
 /* Card Styling - Used for the "Overview" part */
 .card {
-    background-color: #1C2541 !important; 
+    background-color: #1C2541 !important;
     padding: 50px;
     border-radius: 16px;
     border: 1px solid rgba(161, 181, 216, 0.1) !important;
