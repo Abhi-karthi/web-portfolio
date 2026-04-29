@@ -165,7 +165,7 @@ p {
 
     position: absolute;
     z-index: 1; /* Put it behind the card */
-    transform: translate(30%, 10%) rotate(8deg); /* Move it right/down and tilt */
+    transform: translate(30%, 10%) rotate(5deg); /* Move it right/down and tilt */
 }
 
 a:hover {

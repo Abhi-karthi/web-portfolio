@@ -1,1 +1,1 @@
-npx tsc static/script.ts --target es2015 --lib dom,es2015
+npx tsc static/aboutScript.ts --target es2015 --lib dom,es2015
