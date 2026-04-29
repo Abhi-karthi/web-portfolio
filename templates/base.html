@@ -11,6 +11,7 @@
     <div class="nav-container">
         <div class="flex-container">
             <p class="bolded">Abhikarthi Appikatla</p>
+            <form action="{{ url_for('navigate') }}" method="POST">
                 <ul class="nav-list">
                     <li><button type="submit" name="nav_item" value="about" class="nav-link-btn" id="about-me-btn">About Me</button></li>
                     <li><button type="submit" name="nav_item" value="projects" class="nav-link-btn" id="projects-btn">Projects</button></li>
@@ -18,6 +19,7 @@
                     <li><button type="submit" name="nav_item" value="skills" class="nav-link-btn" id="skills-btn">Skills</button></li>
                     <li><button type="submit" name="nav_item" value="awards" class="nav-link-btn" id="awards-btn">Awards</button></li>
                 </ul>
+            </form>
         </div>
     </div>
 </nav>

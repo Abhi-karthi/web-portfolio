@@ -1,42 +1,53 @@
-import { gsap } from "gsap";
+// Tell TypeScript that gsap exists globally because we loaded it via CDN in HTML
+declare const gsap: any;
 
-const aboutMeCard = document.getElementById('about-me-card') as HTMLDivElement;
+document.addEventListener("DOMContentLoaded", () => {
+    const aboutMeCard = document.getElementById('about-me-card') as HTMLDivElement | null;
+    const navForm = document.querySelector('form') as HTMLFormElement | null;
+    const navButtons = document.querySelectorAll('.nav-link-btn');
 
-const aboutMeButton = document.getElementById('about-me-btn') as HTMLButtonElement;
-const projectsButton = document.getElementById('projects-btn') as HTMLButtonElement;
-const competitionsButton = document.getElementById('competitions-btn') as HTMLButtonElement;
-const skillsButton = document.getElementById('skills-btn') as HTMLButtonElement;
-const awardsButton = document.getElementById('awards-btn') as HTMLButtonElement;
+    // 1. ANIMATE IN: When the page loads, if the card exists, animate it in
+    if (aboutMeCard) {
+        gsap.from(aboutMeCard, {
+            x: -500,
+            rotation: -45,
+            opacity: 0,
+            duration: 1,
+            ease: "back.out(1.7)"
+        });
+    }
 
-if (aboutMeCard && aboutMeButton) {
-    gsap.from(aboutMeCard, {
-        x: -500,
-        rotation: -45,
-        opacity: 0,
-        duration: 1,
-        ease: "back.out(1.7)"
-    })
-} else if (aboutMeCard && (projectsButton || competitionsButton || skillsButton || awardsButton)) {
-    var curr_value: string;
-    if (projectsButton) curr_value = "projects";
-    else if (competitionsButton) curr_value = "competitions";
-    else if (skillsButton) curr_value = "skills";
-    else curr_value = "awards";
-    gsap.to(aboutMeCard, {
-        x: 500,
-        opacity: 0,
-        duration: 1,
-        onComplete: () => {
-            aboutMeCard.remove();
-            const hiddenInput = document.createElement("input");
+    // 2. ANIMATE OUT: When a nav button is clicked
+    if (navForm && aboutMeCard) {
+        navButtons.forEach(button => {
+            button.addEventListener("click", (event: Event) => {
+                // Stop the form from instantly submitting and changing the page
+                event.preventDefault();
 
-            hiddenInput.type = "hidden";
-            hiddenInput.name = "nav_item";
-            hiddenInput.value = curr_value;
-            navForm.appendChild(hiddenInput);
+                // Get which button they clicked (e.g., 'projects', 'skills')
+                const targetBtn = event.target as HTMLButtonElement;
+                const clickedValue = targetBtn.value;
 
-            // Now actually submit the form
-            navForm.submit();
-        }
-    });
-}
+                // Animate the card out
+                gsap.to(aboutMeCard, {
+                    x: 500,
+                    opacity: 0,
+                    duration: 0.5,
+                    onComplete: () => {
+                        // After the animation finishes, submit the form to Flask
+                        
+                        // Create a hidden input so Flask knows which page we want
+                        const hiddenInput = document.createElement("input");
+                        hiddenInput.type = "hidden";
+                        hiddenInput.name = "nav_item";
+                        hiddenInput.value = clickedValue;
+                        
+                        // Append it to the main form and submit
+                        navForm.appendChild(hiddenInput);
+                        navForm.submit();
+                    }
+                });
+            });
+        });
+    }
+});
