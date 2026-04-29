@@ -108,7 +108,14 @@ section {
     border-radius: 16px;
     border: 1px solid rgba(161, 181, 216, 0.1) !important;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    width: 85%;
+    width: 500px;
+
+    position: absolute;
+    z-index: 2; /* Put it on top */
+    transform: translate(-10%, -60%) rotate(-6deg);
+
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
 .card-center {
@@ -148,12 +155,17 @@ p {
     flex-direction: row;
     gap: 7%;
     align-items: center;
+    height: 500px;
 }
 
 #headshot {
     width: 50%;
     height: auto;
     border-radius: 20px;
+
+    position: absolute;
+    z-index: 1; /* Put it behind the card */
+    transform: translate(30%, 10%) rotate(8deg); /* Move it right/down and tilt */
 }
 
 a:hover {
@@ -162,4 +174,12 @@ a:hover {
 
 .big-margin {
     margin-bottom: 7%;
+}
+
+/* Page container to clip horizontal overflow for animations */
+
+/* Prevent horizontal scrollbars globally for smooth animations */
+body {
+    overflow-x: hidden;
+    overflow-y: hidden;
 }

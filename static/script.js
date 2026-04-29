@@ -7,17 +7,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (aboutMeCard) {
         gsap.from(aboutMeCard, {
             x: "-100vw",
+            y: "-50vw",
             rotation: -45,
             opacity: 0,
-            duration: 1,
-            ease: "back.out(1.7)"
+            duration: 3,
+            ease: "expo.out",
+            force3D: true
         });
         gsap.from(headshotCard, {
             x: "100vw",
+            y: "50vw",
             rotation: 45,
             opacity: 0,
-            duration: 1,
-            ease: "back.out(1.7)"
+            duration: 3,
+            ease: "power4.out",
+            force3D: true
         });
     }
     if (navForm && aboutMeCard) {
@@ -27,12 +31,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 const targetBtn = event.target;
                 const clickedValue = targetBtn.value;
                 gsap.to(headshotCard, {
-                    x: "-100vw",
+                    // x: "-100vw",
+                    // y: "50vw",
                     opacity: 0,
                     duration: 0.5,
                 });
                 gsap.to(aboutMeCard, {
-                    x: "100vw",
+                    // x: "100vw",
+                    // y: "-50vw",
                     opacity: 0,
                     duration: 0.5,
                     onComplete: () => {
