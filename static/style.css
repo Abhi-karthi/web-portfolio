@@ -1,138 +1,18 @@
-/* 1. Basic Reset */
+/* General Styles */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: #0B132B; /* Primary Background: Deep Midnight Blue */
-  color: #A1B5D8; /* Body Text: Soft Ice Blue */
-  line-height: 1.5;
-  padding-top: 100px;
-}
-
-/* 2. Floating Nav Box - Frosted Glass Look */
-.global-nav {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 1000px;
-  height: 56px;
-  background-color: rgba(11, 19, 43, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(161, 181, 216, 0.1);
-  border-radius: 20px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-}
-
-/* 3. The Container */
-.nav-container {
-  width: 100%;
-  padding: 0 24px;
-}
-
-/* 4. The Flex Container for Name & Nav */
-.flex-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.bolded {
-  font-weight: 700;
-  margin: 0;
-  font-size: 18px;
-  color: #FFFFFF; /* Headings/Title: Pure White */
-}
-
-/* 5. The List */
-.nav-list {
-  list-style: none;
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-}
-
-/* Styling for buttons to look like clean links */
-.nav-link-btn {
-  background: none;
-  border: none;
-  padding: 8px 14px;
-  cursor: pointer;
-  color: #008cff; /* Links/Nav: Electric Cyan */
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 10px;
-  transition: all 0.2s ease;
-  font-family: inherit;
-}
-
-.nav-link-btn:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #E2E8F0; /* Light Gray on hover as requested */
-}
-
-.nav-link-btn.active {
-  background-color: rgba(0, 229, 255, 0.1);
-  color: #00E5FF;
-  font-weight: 600;
-}
-
-.nav-link-btn:focus {
-  outline: none;
-}
-
-/* Content Area Wrapper */
-section {
-    max-width: 1200px;
-    width: 80%;
-    margin: 20px auto;
-    padding: 20px;
-}
-
-/* Card Styling - Used for the "Overview" part */
-.card {
-    background-color: #1C2541 !important;
-    padding: 50px;
-    border-radius: 16px;
-    border: 1px solid rgba(161, 181, 216, 0.1) !important;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    width: 500px;
-
-    position: absolute;
-    z-index: 2; /* Put it on top */
-    transform: translate(-10%, -60%) rotate(-6deg);
-
-    backface-visibility: hidden;
-    -webkit-font-smoothing: antialiased;
-}
-
-.card-center {
-    margin-right: auto;
-    margin-left: auto;
-}
-
-.card-left {
-    margin-right: auto;
-}
-
-.card-right {
-    margin-left: auto;
-}
-
-.smaller {
-    width: 60%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0B132B; /* Primary Background: Deep Midnight Blue */
+    color: #A1B5D8; /* Body Text: Soft Ice Blue */
+    line-height: 1.5;
+    padding-top: 100px;
+    overflow-x: hidden;
+    overflow-y: hidden;
 }
 
 h1, h2, h3 {
@@ -145,10 +25,92 @@ p {
     line-height: 1.6;
 }
 
-.small-paragraph {
-    max-width: 70ch;
-    margin: 0 auto;
+section {
+    max-width: 1200px;
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
 }
+
+/* Navigation Styles */
+.global-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1000px;
+    height: 56px;
+    background-color: rgba(11, 19, 43, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(161, 181, 216, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    width: 100%;
+    padding: 0 24px;
+}
+
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bolded {
+    font-weight: 700;
+    margin: 0;
+    font-size: 18px;
+    color: #FFFFFF;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link-btn {
+    background: none;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: #008cff; /* Links/Nav: Electric Cyan */
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.nav-link-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #E2E8F0;
+}
+
+.nav-link-btn.active {
+    background-color: rgba(0, 229, 255, 0.1);
+    color: #00E5FF;
+    font-weight: 600;
+}
+
+.nav-link-btn:focus {
+    outline: none;
+}
+
+/*
+-----------------------------  About Me ---------------------------------
+*/
 
 .flex-row {
     display: flex;
@@ -158,28 +120,59 @@ p {
     height: 500px;
 }
 
+.card {
+    background-color: #1C2541 !important;
+    padding: 50px;
+    border-radius: 16px;
+    border: 1px solid rgba(161, 181, 216, 0.1) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    width: 500px;
+
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.card-adjusted {
+    position: absolute;
+    z-index: 2;
+    transform: translate(-10%, -60%) rotate(-6deg);
+}
+
+.card-left {
+    margin-right: auto;
+}
+
 #headshot {
     width: 50%;
     height: auto;
     border-radius: 20px;
 
     position: absolute;
-    z-index: 1; /* Put it behind the card */
-    transform: translate(30%, 10%) rotate(5deg); /* Move it right/down and tilt */
+    z-index: 1;
+    transform: translate(30%, 10%) rotate(5deg);
 }
 
-a:hover {
-    color: #E2E8F0;
+.small-paragraph {
+    max-width: 70ch;
+    margin: 0 auto;
 }
 
 .big-margin {
     margin-bottom: 7%;
 }
 
-/* Page container to clip horizontal overflow for animations */
+/*
+-----------------------------  Projects ---------------------------------
+*/
 
-/* Prevent horizontal scrollbars globally for smooth animations */
-body {
-    overflow-x: hidden;
-    overflow-y: hidden;
-}
+/*
+-----------------------------  Competitions ---------------------------------
+*/
+
+/*
+-----------------------------  Skills ---------------------------------
+*/
+
+/*
+-----------------------------  Awards ---------------------------------
+*/
